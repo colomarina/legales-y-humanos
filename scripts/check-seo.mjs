@@ -42,6 +42,15 @@ check('sitemap.xml tiene solo la home', locs.length === 1 && locs[0] === SITE_UR
 const today = new Date().toISOString().slice(0, 10)
 check('sitemap.xml lleva la fecha del build', sitemap.includes(`<lastmod>${today}</lastmod>`), sitemap)
 
+const FAQ_COUNT = 14
+
+const llms = existsSync('dist/llms.txt') ? readDist('llms.txt') : ''
+check('llms.txt existe y arranca con el nombre', llms.startsWith('# Legales y Humanos'), llms.slice(0, 40))
+check('llms.txt tiene dirección, horario y matrícula', ['Calle 49 n° 876', '08:30 a 16:00', 'T° 63 F° 186'].every((text) => llms.includes(text)), '')
+const llmsQuestions = llms.split('\n').filter((line) => line.startsWith('**¿')).length
+check(`llms.txt trae las ${FAQ_COUNT} preguntas frecuentes`, llmsQuestions === FAQ_COUNT, String(llmsQuestions))
+check('llms.txt enlaza a la web publicada', llms.includes(`${SITE_URL}#contacto`), '')
+
 const head = html.slice(0, html.indexOf('</head>'))
 const jsonLdBlocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, json]) => json)
 const jsonLdInHead = [...head.matchAll(/<script type="application\/ld\+json">/g)].length
@@ -104,14 +113,14 @@ check('og:description igual a la descripción', decode(meta('property', 'og:desc
 
 const faqPage = graph.find((node) => types(node).includes('FAQPage'))
 const faqEntries = faqPage?.mainEntity ?? []
-check('FAQPage con 12 preguntas', faqEntries.length === 12, String(faqEntries.length))
+check(`FAQPage con ${FAQ_COUNT} preguntas`, faqEntries.length === FAQ_COUNT, String(faqEntries.length))
 check('FAQPage incluye una pregunta textual de Anto', faqEntries.some((q) => q.name === '¿Pueden trabajar como departamento externo de Recursos Humanos?'))
 
 const body = decode(html.slice(html.indexOf('<body')).replace(/&#x27;/g, "'"))
 const missingFaqTexts = faqEntries
   .flatMap((q) => [q.name, q.acceptedAnswer?.text])
   .filter((text) => !text || !body.includes(text))
-check('Las 12 preguntas y respuestas están en el HTML', faqEntries.length > 0 && missingFaqTexts.length === 0, missingFaqTexts.slice(0, 2).join(' | '))
+check(`Las ${FAQ_COUNT} preguntas y respuestas están en el HTML`, faqEntries.length > 0 && missingFaqTexts.length === 0, missingFaqTexts.slice(0, 2).join(' | '))
 
 const failed = results.filter((r) => !r.ok)
 for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.ok || !r.detail ? '' : `  → ${r.detail}`}`)

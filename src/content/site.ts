@@ -272,37 +272,47 @@ export const preguntas = {
         {
           question: '¿Qué servicios ofrecen a las empresas?',
           answer:
-            'Brindamos asesoramiento integral en Recursos Humanos y Derecho Laboral, incluyendo selección de personal, organización interna, gestión de personas y acompañamiento en relaciones laborales.',
+            'Somos una consultora especializada en Recursos Humanos y Derecho Laboral para empresas, con sede en La Plata. Brindamos servicios de selección y reclutamiento de personal, gestión de Recursos Humanos, organización interna y asesoramiento jurídico laboral, integrando ambas disciplinas para ofrecer soluciones adaptadas a cada organización.',
         },
         {
           question: '¿Trabajan con pequeñas y medianas empresas?',
           answer:
-            'Sí. Acompañamos a PyMEs y empresas de distintos tamaños, adaptando nuestros servicios a sus necesidades y estructura.',
+            'Sí. Acompañamos a PyMEs y empresas de distintos tamaños que buscan profesionalizar la gestión de su personal, mejorar sus procesos internos y prevenir conflictos laborales.',
         },
         {
           question: '¿Pueden trabajar como departamento externo de Recursos Humanos?',
           answer:
-            'Sí. Ofrecemos acompañamiento externo para empresas que no cuentan con un área propia de RRHH o que necesitan complementar y fortalecer su gestión interna.',
+            'Sí. Trabajamos como consultora externa de Recursos Humanos para empresas que no cuentan con un área propia o que necesitan complementar y fortalecer su gestión interna, adaptando nuestros servicios a las necesidades de cada organización.',
         },
         {
-          question: '¿Cómo es el proceso de selección de personal?',
+          question: '¿Cómo es el proceso de selección y reclutamiento de personal?',
           answer:
-            'Comenzamos identificando la necesidad de incorporación y el perfil del puesto. Luego desarrollamos la búsqueda, selección y evaluación de candidatos, de acuerdo con las características de cada empresa.',
+            'Identificamos las necesidades de la empresa y definimos el perfil del puesto. Luego realizamos la búsqueda, preselección, entrevistas y evaluación de candidatos, considerando las características y cultura de cada organización.',
         },
         {
           question: '¿Pueden ayudarnos a organizar los puestos y las funciones del personal?',
           answer:
-            'Sí. Trabajamos en la definición de roles, responsabilidades, funciones y procesos internos para favorecer una organización más clara y eficiente.',
+            'Sí. Trabajamos en la definición de puestos, roles, responsabilidades, funciones y procedimientos internos, favoreciendo una organización más clara y eficiente.',
         },
         {
           question: '¿Brindan asesoramiento ante situaciones o conflictos laborales?',
           answer:
-            'Sí. Asesoramos a las empresas en la gestión de sus relaciones laborales, analizando cada situación desde una perspectiva de Recursos Humanos y Derecho Laboral.',
+            'Sí. Asesoramos a las empresas en cuestiones vinculadas con las relaciones laborales, documentación del personal, medidas disciplinarias, comunicaciones laborales, desvinculaciones y prevención de conflictos, integrando la perspectiva jurídica y de Recursos Humanos.',
+        },
+        {
+          question: '¿Podemos contratar un servicio puntual o un asesoramiento mensual?',
+          answer:
+            'Sí. Ofrecemos servicios específicos y modalidades de acompañamiento continuo, adaptados a las necesidades y estructura de cada empresa.',
+        },
+        {
+          question: '¿Trabajan únicamente con empresas de La Plata?',
+          answer:
+            'No. Contamos con atención presencial en La Plata y brindamos asesoramiento y servicios de manera remota a empresas de todo el país.',
         },
         {
           question: '¿Cómo podemos contratar sus servicios?',
           answer:
-            'El primer paso es coordinar una reunión para conocer la empresa, sus necesidades y los objetivos que busca alcanzar. A partir de ese diagnóstico, proponemos una modalidad de trabajo adecuada.',
+            'El primer paso es coordinar una reunión para conocer la empresa, sus necesidades y los objetivos que busca alcanzar. A partir de ese diagnóstico, elaboramos una propuesta de trabajo personalizada.',
         },
       ],
     },
@@ -314,7 +324,7 @@ export const preguntas = {
         {
           question: '¿Qué áreas del Derecho atienden?',
           answer:
-            'Brindamos asesoramiento jurídico en distintas áreas, incluyendo Derecho Laboral, Derecho Previsional y Derecho Sucesorio, entre otras.',
+            'Brindamos asesoramiento jurídico en distintas áreas del Derecho, incluyendo Derecho Civil, Derecho Previsional y Derecho Sucesorio, entre otras. Evaluamos cada consulta de manera particular para ofrecer una respuesta acorde a las necesidades de cada persona.',
         },
         {
           question: '¿Puedo realizar una consulta antes de iniciar una acción o trámite legal?',
@@ -334,7 +344,7 @@ export const preguntas = {
         {
           question: '¿Cómo puedo solicitar una consulta?',
           answer:
-            'Podés comunicarte con nosotros a través de los medios de contacto disponibles en nuestra página para coordinar una entrevista.',
+            'Podés comunicarte con nosotras a través de los medios de contacto disponibles en nuestra página para coordinar una entrevista.',
         },
       ],
     },
