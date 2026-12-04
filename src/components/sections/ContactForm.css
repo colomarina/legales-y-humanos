@@ -1,7 +1,3 @@
-/* El formulario toma el color del recorrido elegido: si consultás como
-   particular, no tiene sentido que el botón de enviar sea el beige de empresas.
-   Un único par de variables alimenta el filete superior, el subrayado de foco,
-   la tilde del consentimiento y el botón. */
 .contact-form {
   --form-accent: var(--lh-warm);
   --form-accent-text: var(--lh-warm-text);
@@ -20,7 +16,6 @@
   --form-accent-text: var(--lh-blue-text);
 }
 
-/* Nombra el destino de la consulta, en el color del recorrido. */
 .contact-form__intro-text strong {
   color: var(--form-accent-text);
   font-weight: 600;
@@ -69,7 +64,6 @@
   opacity: 0.8;
 }
 
-/* Campos cortos: de línea, para no competir con los hairlines del sistema. */
 .contact-form input:not([type='checkbox']) {
   width: 100%;
   padding: var(--lh-space-2xs) 0;
@@ -83,9 +77,6 @@
     box-shadow var(--lh-dur) var(--lh-ease);
 }
 
-/* El mensaje no es un campo de línea, es un área: tiene que mostrar cuánto
-   espacio hay para escribir. Con sólo un borde inferior, la marca de foco
-   quedaba a 112px de donde está el cursor y el campo no se leía como campo. */
 .contact-form textarea {
   width: 100%;
   resize: vertical;
@@ -100,8 +91,6 @@
     box-shadow var(--lh-dur) var(--lh-ease);
 }
 
-/* El foco engrosa con box-shadow y no con border-width: cambiar el ancho del
-   borde corre el contenido un píxel en cada lado. */
 .contact-form input:not([type='checkbox']):focus {
   outline: none;
   border-bottom-color: var(--form-accent-text);
@@ -114,7 +103,6 @@
   box-shadow: 0 0 0 1px var(--form-accent-text);
 }
 
-/* El foco del teclado conserva el anillo del sistema. */
 .contact-form input:focus-visible,
 .contact-form textarea:focus-visible {
   outline: 2px solid var(--lh-focus);
@@ -136,7 +124,6 @@
   line-height: 1.6;
 }
 
-/* ---------- Errores ---------- */
 .field__error {
   display: block;
   margin-top: var(--lh-space-3xs);
@@ -145,7 +132,6 @@
   line-height: 1.5;
 }
 
-/* El error no se señala sólo con color: suma el borde grueso y el texto. */
 .contact-form input[aria-invalid='true']:not([type='checkbox']) {
   border-bottom-color: var(--lh-error);
   box-shadow: 0 1px 0 0 var(--lh-error);
@@ -175,7 +161,6 @@
   width: 100%;
 }
 
-/* ---------- Estado de envío ---------- */
 .contact-form__success {
   display: flex;
   flex-direction: column;

@@ -3,7 +3,6 @@ import type { Accent } from '@/content/site'
 import './SectionIntro.css'
 
 interface SectionIntroProps {
-  /** Numeración editorial, p. ej. "01 — Nosotras". */
   number: string
   kicker?: string
   title: ReactNode
@@ -11,7 +10,6 @@ interface SectionIntroProps {
   intro?: string
   introAside?: boolean
   ruleAccent?: Accent
-  /** Variante para planos oscuros. */
   invert?: boolean
   align?: 'start' | 'center'
 }

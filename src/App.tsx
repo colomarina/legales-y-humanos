@@ -17,9 +17,6 @@ export default function App() {
 
   return (
     <ContactChannelProvider>
-      {/* La cabecera fija y el salto al contenido quedan fuera de `.site-shell`:
-          ese contenedor recorta el desborde de la geometría, y un ancestro que
-          recorta puede recortar también a sus descendientes fijos. */}
       <a className="skip-link" href="#contenido">
         Ir al contenido
       </a>

@@ -4,9 +4,6 @@
   transition: transform var(--lh-dur) var(--lh-ease);
 }
 
-/* El desplazamiento lo dispara el contenedor interactivo, no la flecha.
-   El hover va protegido: en táctil no existe y, peor, se queda pegado
-   después de tocar. El foco de teclado sí aplica en todos lados. */
 a:focus-visible > .arrow,
 button:focus-visible > .arrow {
   transform: translate(3px, -3px);

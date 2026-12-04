@@ -8,19 +8,12 @@ interface ContactChannelValue {
   select: (id: ContactChannel['id']) => void
 }
 
+const PRIMARY_CHANNEL_ID = contactChannels[0].id
+
 const ContactChannelContext = createContext<ContactChannelValue | null>(null)
 
-/**
- * Recorrido de contacto elegido, compartido por toda la página.
- *
- * Vive acá y no dentro de la sección Contacto porque los enlaces de Empresas y
- * Particulares lo preseleccionan al navegar: quien hace clic en «Servicios para
- * particulares» ya dijo quién es, así que no tiene sentido volver a
- * preguntárselo al llegar al formulario.
- */
 export function ContactChannelProvider({ children }: { children: ReactNode }) {
-  // Empresas es el recorrido por defecto: es el servicio principal de la consultora.
-  const [activeId, setActiveId] = useState<ContactChannel['id']>(contactChannels[0].id)
+  const [activeId, setActiveId] = useState<ContactChannel['id']>(PRIMARY_CHANNEL_ID)
   const [hasChosen, setHasChosen] = useState(false)
 
   const select = useCallback((id: ContactChannel['id']) => {

@@ -1,10 +1,3 @@
-/*
- * Contenido del sitio.
- * -----------------------------------------------------------------------------
- * Todos los textos provienen del proyecto /estructura, aprobado por las clientas.
- * No se inventa informacion: lo que falta queda marcado con `pendiente: true`.
- */
-
 import type { IconName } from '@/components/ui/Icon'
 
 export type Discipline = 'rrhh' | 'juridico'
@@ -66,9 +59,7 @@ export interface ContactChannel {
   label: string
   description: string
   email: string
-  /** Formato local, para mostrar. */
   phone: string
-  /** E.164 con el 9 de celular argentino. */
   phoneHref: string
   whatsapp: string
 }
@@ -80,7 +71,6 @@ export const brand = {
   location: 'La Plata · Argentina',
 } as const
 
-/** Navegación de escritorio: no incluye Contacto, que vive en el botón del header. */
 export const navLinks: NavLink[] = [
   { label: 'Nosotras', href: '#nosotras' },
   { label: 'Empresas', href: '#empresas' },
@@ -89,7 +79,6 @@ export const navLinks: NavLink[] = [
   { label: 'Preguntas', href: '#preguntas' },
 ]
 
-/** Navegación móvil: lista completa y numerada. */
 export const mobileNavLinks: NavLink[] = [
   { label: 'Nosotras', href: '#nosotras' },
   { label: 'Servicios para empresas', href: '#empresas' },
@@ -100,8 +89,6 @@ export const mobileNavLinks: NavLink[] = [
 ]
 
 export const hero = {
-  /* "Dos profesiones. Una mirada integral." partido en dos para el corte de
-     línea deliberado de la dirección visual. El acento va en la segunda. */
   leadLines: ['Dos profesiones.', 'Una mirada integral.'],
   description:
     'Somos una consultora jurídica y de Recursos Humanos que combina conocimiento, experiencia y cercanía para acompañar a empresas y particulares.',
@@ -357,10 +344,6 @@ const EMAIL_PARTICULARES = 'consultas.estudiobb@gmail.com'
 const whatsappLink = (number: string, message: string) =>
   `https://wa.me/${number}?text=${encodeURIComponent(message)}`
 
-/**
- * Los dos recorridos de contacto, con el color de su disciplina.
- * Ambos teléfonos son celulares, así que los dos ofrecen WhatsApp y llamada.
- */
 export const contactChannels: ContactChannel[] = [
   {
     id: 'empresas',
@@ -421,9 +404,6 @@ export const contacto = {
   title: 'Hablemos de',
   titleAccent: 'tu consulta.',
   text: 'Estamos para escuchar tu situación y ayudarte a encontrar un camino claro.',
-  /* Etiqueta del selector de recorrido: es la única decisión que se le pide
-     al visitante, y de ella dependen los datos de contacto y el destino
-     del formulario. */
   channelsLabel: '¿Sobre qué querés consultarnos?',
   address: {
     label: 'Dirección',

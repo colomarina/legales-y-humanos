@@ -1,11 +1,3 @@
-/*
- * Acceso flotante a WhatsApp.
- * -----------------------------------------------------------------------------
- * El verde es el de la marca WhatsApp y no sale de los tokens a propósito: es
- * el color que hace reconocible el botón. Si la dirección visual prefiere
- * integrarlo a la paleta, alcanza con cambiar `--wa-bg` por `--lh-deep`.
- */
-
 .wa-fab {
   --wa-bg: #25d366;
   --wa-bg-hover: #1da851;
@@ -14,8 +6,6 @@
   position: fixed;
   right: clamp(1rem, 4vw, 2.5rem);
   bottom: clamp(1rem, 4vw, 2.5rem);
-  /* Por debajo de la cabecera (50) y del salto al contenido (100): el panel
-     del menú móvil se despliega sobre el botón, no al revés. */
   z-index: 40;
 
   display: inline-flex;
@@ -45,7 +35,6 @@
   place-items: center;
 }
 
-/* La etiqueta sólo acompaña: colapsada no ocupa ancho, y el botón queda redondo. */
 .wa-fab__label {
   max-width: 0;
   overflow: hidden;
@@ -66,7 +55,6 @@
   padding-right: var(--lh-space-md);
 }
 
-/* Se despliega al pasar el mouse; en táctil queda siempre como círculo. */
 @media (hover: hover) and (pointer: fine) {
   .wa-fab:hover .wa-fab__label {
     max-width: 10rem;

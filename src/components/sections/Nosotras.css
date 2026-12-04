@@ -13,7 +13,6 @@
   align-items: center;
 }
 
-/* El segundo perfil espeja la composición: retrato a la derecha. */
 .profile:nth-child(even) {
   grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
 }
@@ -72,7 +71,6 @@
   border-left-color: var(--lh-blue);
 }
 
-/* ---------- Banner de cierre ---------- */
 .founders-banner {
   position: relative;
   overflow: hidden;
@@ -156,7 +154,6 @@
     gap: var(--lh-space-lg);
   }
 
-  /* En una sola columna el retrato vuelve siempre arriba. */
   .profile:nth-child(even) .profile__portrait {
     order: 0;
   }

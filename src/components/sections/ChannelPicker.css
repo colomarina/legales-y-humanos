@@ -4,8 +4,6 @@
   border: 0;
 }
 
-/* Es la única decisión de la página: merece jerarquía de subtítulo, no de
-   etiqueta al paso. */
 .picker__legend {
   padding: 0;
   margin-bottom: var(--lh-space-md);
@@ -22,8 +20,6 @@
   gap: var(--lh-space-sm);
 }
 
-/* Sin elegir: contorno marcado, para que se lea disponible y no desactivada.
-   Elegida: plano lleno del color de su disciplina. */
 .picker__option {
   display: flex;
   flex-direction: column;
@@ -52,7 +48,6 @@
   background: var(--lh-blue);
 }
 
-/* El radio está oculto: el anillo de foco lo muestra la tarjeta. */
 .picker__option:has(input:focus-visible) {
   outline: 2px solid var(--lh-focus);
   outline-offset: 3px;
@@ -64,7 +59,6 @@
   gap: var(--lh-space-xs);
 }
 
-/* Punto de radio: el estado de selección no depende sólo del color de fondo. */
 .picker__dot {
   flex: none;
   width: 18px;
@@ -112,7 +106,6 @@
   text-wrap: balance;
 }
 
-/* ---------- Datos del recorrido elegido ---------- */
 .picker__panel {
   display: flex;
   flex-wrap: wrap;
@@ -125,7 +118,6 @@
   animation: picker-swap var(--lh-dur-slow) var(--lh-ease);
 }
 
-/* Destello breve al cambiar de recorrido: sin él, el cambio es fácil de no ver. */
 @keyframes picker-swap {
   from {
     opacity: 0.35;

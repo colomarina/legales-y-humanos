@@ -7,12 +7,6 @@ interface MobileMenuProps {
   onNavigate: () => void
 }
 
-/**
- * Panel de navegación móvil.
- *
- * Cuando está cerrado usa `visibility: hidden`, que además de ocultarlo lo
- * saca del orden de tabulación sin romper la transición.
- */
 export function MobileMenu({ id, open, onNavigate }: MobileMenuProps) {
   return (
     <div className={`mobile-menu${open ? ' is-open' : ''}`} id={id}>

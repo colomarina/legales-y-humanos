@@ -36,7 +36,6 @@ export function WhatsAppFab() {
       <span className="wa-fab__icon">
         <WhatsAppIcon />
       </span>
-      {/* Etiqueta decorativa: el nombre accesible ya viaja en el aria-label. */}
       <span className="wa-fab__label" aria-hidden="true">
         Escribinos
       </span>

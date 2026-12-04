@@ -1,4 +1,3 @@
-/** Glifo de WhatsApp (teléfono dentro del globo). Hereda el color del padre. */
 export function WhatsAppIcon() {
   return (
     <svg className="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true" width="26" height="26">
