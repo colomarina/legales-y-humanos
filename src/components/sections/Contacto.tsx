@@ -9,15 +9,12 @@ import { OfficeMap } from './OfficeMap'
 import './Contacto.css'
 
 export function Contacto() {
-  // El recorrido puede venir ya elegido desde Empresas o Particulares.
   const { active, select } = useContactChannel()
 
   return (
     <section className="section contacto plane--paper" id="contacto">
       <div className="container">
         <div className="contacto__heading" data-reveal>
-          {/* Antes había un monograma «L+H» inventado como recurso gráfico.
-              Ahora existe el real. */}
           <Logo className="contacto__mark" />
           <div className="contacto__heading-body">
             <p className="kicker">{contacto.number}</p>

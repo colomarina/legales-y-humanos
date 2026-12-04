@@ -7,8 +7,6 @@ export function Footer() {
   return (
     <footer className="footer plane--deep">
       <div className="container footer__top">
-        {/* El pie es el cierre institucional: acá va el lockup completo de la
-            firma, no la marca comercial abreviada. */}
         <Logo
           variant="completo"
           className="footer__logo"

@@ -11,18 +11,8 @@ const MOBILE_MENU_ID = 'menu-movil'
 const HERO_ID = 'inicio'
 const HEADER_OFFSET = 88
 
-/** Ids de sección en orden de documento, para marcar la activa. */
 const SECTION_IDS = navLinks.map((link) => link.href.slice(1))
 
-/**
- * Cabecera fija con tres pieles:
- *
- *  1. Quieta arriba del todo — transparente, para no tapar el hero.
- *  2. Scrolleando dentro del hero — plano oscuro, el mismo del hero. Sin esto
- *     el contenido del hero se ve pasando por debajo de una barra sin fondo.
- *  3. Pasado el hero — papel con texto tinta, o el texto claro quedaría
- *     invisible sobre las secciones claras.
- */
 export function Header() {
   const [open, setOpen] = useState(false)
   const hasScrolled = useHasScrolled()
@@ -34,7 +24,6 @@ export function Header() {
 
   const close = useCallback(() => setOpen(false), [])
 
-  // Cerrar con Escape mientras el menú esté abierto.
   useEffect(() => {
     if (!open) return
     const onKeyDown = (event: KeyboardEvent) => {
@@ -47,8 +36,6 @@ export function Header() {
   return (
     <header className={`header${skin ? ` ${skin}` : ''}${open ? ' is-open' : ''}`}>
       <div className="container header__inner">
-        {/* La marca va clara salvo sobre la barra de papel. Con el menú abierto
-            la barra vuelve a ser oscura, así que la bajada también. */}
         <Brand light={!pastHero || open} />
 
         <nav className="header__nav" aria-label="Navegación principal">

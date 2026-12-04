@@ -4,7 +4,6 @@ import './Button.css'
 
 export type ButtonTone = 'warm' | 'blue' | 'paper' | 'outline'
 
-/** Clases del botón, para los casos en que hace falta un `<button>` nativo. */
 export function buttonClassName(tone: ButtonTone = 'warm'): string {
   return `button button--${tone}`
 }
@@ -12,7 +11,6 @@ export function buttonClassName(tone: ButtonTone = 'warm'): string {
 interface ButtonProps {
   href: string
   tone?: ButtonTone
-  /** Se dispara además de navegar; lo usan las secciones para preseleccionar recorrido. */
   onClick?: () => void
   children: ReactNode
 }

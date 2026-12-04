@@ -6,7 +6,6 @@
   margin-bottom: clamp(var(--lh-space-xl), 6vw, var(--lh-space-2xl));
 }
 
-/* Monograma de cierre, heredado de la propuesta visual. */
 .contacto__mark {
   width: clamp(5rem, 11vw, 9rem);
   color: var(--lh-warm);
@@ -41,9 +40,6 @@
   margin-top: clamp(var(--lh-space-xl), 5vw, var(--lh-space-2xl));
 }
 
-/* El formulario es intrínsecamente más alto que esta columna. En lugar de
-   dejarla colgada arriba con ~300px de aire muerto, acompaña el scroll: el
-   vacío pasa a ser aire intencional y los datos quedan siempre a mano. */
 @media (min-width: 901px) {
   .contacto__details {
     position: sticky;
@@ -51,7 +47,6 @@
   }
 }
 
-/* ---------- Datos de la oficina ---------- */
 .contacto__detail {
   padding-block: var(--lh-space-md);
   border-bottom: var(--lh-hairline) solid var(--lh-line);

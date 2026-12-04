@@ -8,7 +8,6 @@ import './Particulares.css'
 
 export function Particulares() {
   const { select } = useContactChannel()
-  // Quien sale de esta sección hacia el contacto consulta como particular.
   const goToContact = () => select('particulares')
 
   return (

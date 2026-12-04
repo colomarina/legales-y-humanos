@@ -9,3 +9,7 @@ dist-github-pages
 
 # Notas internas, no se publican
 PENDIENTES.md
+
+.superpowers
+.playwright-cli
+*.tsbuildinfo

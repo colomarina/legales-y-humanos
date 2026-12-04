@@ -1,5 +1,3 @@
-/* El color sale de `currentColor`, así que el logo se adapta a cualquier plano.
-   Se declara con prefijo y sin prefijo: Safari todavía pide `-webkit-`. */
 .logo {
   display: block;
   flex: none;

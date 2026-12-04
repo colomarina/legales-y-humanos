@@ -32,10 +32,6 @@
   color: var(--lh-ink);
 }
 
-/* El hover oscurece el propio botón en vez de invertirlo a tinta o papel.
-   Invertir funcionaba sobre un solo fondo: sobre el hero oscuro el relleno
-   tinta quedaba a 1.05:1 del plano y el botón se disolvía. La variante `-text`
-   contrasta contra el plano claro y el oscuro por igual. */
 @media (hover: hover) {
   .button--warm:hover {
     background: var(--lh-warm-text);
@@ -55,7 +51,6 @@
   }
 }
 
-/* Contorno claro, para usar sobre planos oscuros o de color saturado. */
 .button--paper {
   background: transparent;
   border-color: currentColor;

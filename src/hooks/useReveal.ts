@@ -1,12 +1,5 @@
 import { useEffect } from 'react'
 
-/**
- * Revela los elementos marcados con `data-reveal` al entrar en viewport.
- *
- * Usa un único IntersectionObserver compartido por toda la página en lugar de
- * uno por componente, y deja de observar cada nodo una vez revelado.
- * Si el sistema pide movimiento reducido, muestra todo de entrada.
- */
 export function useReveal(): void {
   useEffect(() => {
     const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'))

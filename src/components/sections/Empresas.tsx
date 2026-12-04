@@ -8,7 +8,6 @@ import './Empresas.css'
 
 export function Empresas() {
   const { select } = useContactChannel()
-  // Quien sale de esta sección hacia el contacto ya dijo que consulta por su empresa.
   const goToContact = () => select('empresas')
 
   return (

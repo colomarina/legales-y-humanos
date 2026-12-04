@@ -5,7 +5,6 @@ export type LogoVariant = 'monograma' | 'completo'
 interface LogoProps {
   variant?: LogoVariant
   className?: string
-  /** Texto accesible. Sin él, el logo queda como decoración. */
   label?: string
 }
 

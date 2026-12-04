@@ -3,7 +3,6 @@ import { Logo } from '@/components/ui/Logo'
 import './Brand.css'
 
 interface BrandProps {
-  /** Variante para planos oscuros. */
   light?: boolean
 }
 

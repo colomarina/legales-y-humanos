@@ -8,7 +8,6 @@ import './ContactForm.css'
 
 const { form } = contacto
 
-/** El formulario se viste del color de la disciplina del recorrido elegido. */
 const TONE_BY_DISCIPLINE: Record<Discipline, ButtonTone> = {
   rrhh: 'warm',
   juridico: 'blue',
@@ -35,7 +34,6 @@ function validate(data: FormData): Errors {
   return errors
 }
 
-/** Arma el correo con la consulta ya redactada. */
 function buildMailto(data: FormData, channel: ContactChannel): string {
   const value = (key: string) => String(data.get(key) ?? '').trim()
   const phone = value('phone')
@@ -57,28 +55,16 @@ function buildMailto(data: FormData, channel: ContactChannel): string {
 }
 
 interface ContactFormProps {
-  /** Recorrido elegido arriba: define el destinatario del correo. */
   channel: ContactChannel
 }
 
-/**
- * Formulario de consulta.
- *
- * No pregunta el tipo de consulta: lo hereda del selector de recorrido, que es
- * la única decisión que se le pide al visitante.
- *
- * El envío abre el programa de correo con la consulta ya redactada, dirigida a
- * la casilla del recorrido. No hay backend: es deliberado, para no depender de
- * un servicio externo. Si se conecta uno, sólo cambia `handleSubmit`.
- */
 export function ContactForm({ channel }: ContactFormProps) {
   const [sent, setSent] = useState(false)
   const [errors, setErrors] = useState<Errors>({})
   const formRef = useRef<HTMLFormElement>(null)
   const tone = TONE_BY_DISCIPLINE[channel.tone]
 
-  const revalidate = (field: FieldName) => {
-    // Sólo se corrige un error ya visible; no se penaliza al escribir por primera vez.
+  const revalidateShownError = (field: FieldName) => {
     if (!errors[field] || !formRef.current) return
     const next = validate(new FormData(formRef.current))
     setErrors((previous) => ({ ...previous, [field]: next[field] }))
@@ -123,7 +109,6 @@ export function ContactForm({ channel }: ContactFormProps) {
     )
   }
 
-  /** Atributos de accesibilidad para un campo con posible error. */
   const fieldProps = (field: FieldName) =>
     errors[field]
       ? { 'aria-invalid': true as const, 'aria-describedby': `error-${field}` }
@@ -153,7 +138,7 @@ export function ContactForm({ channel }: ContactFormProps) {
             type="text"
             autoComplete="name"
             placeholder="Tu nombre"
-            onBlur={() => revalidate('name')}
+            onBlur={() => revalidateShownError('name')}
             {...fieldProps('name')}
           />
           {errorFor('name')}
@@ -167,7 +152,7 @@ export function ContactForm({ channel }: ContactFormProps) {
             inputMode="email"
             autoComplete="email"
             placeholder="nombre@email.com"
-            onBlur={() => revalidate('email')}
+            onBlur={() => revalidateShownError('email')}
             {...fieldProps('email')}
           />
           {errorFor('email')}
@@ -186,7 +171,7 @@ export function ContactForm({ channel }: ContactFormProps) {
             name="message"
             rows={4}
             placeholder="Contanos brevemente tu consulta"
-            onBlur={() => revalidate('message')}
+            onBlur={() => revalidateShownError('message')}
             {...fieldProps('message')}
           />
           {errorFor('message')}
@@ -197,7 +182,7 @@ export function ContactForm({ channel }: ContactFormProps) {
             <input
               name="consent"
               type="checkbox"
-              onChange={() => revalidate('consent')}
+              onChange={() => revalidateShownError('consent')}
               {...fieldProps('consent')}
             />
             <span>{form.consent}</span>

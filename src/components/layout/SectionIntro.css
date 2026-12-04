@@ -1,5 +1,3 @@
-/* Encabezado de sección a dos columnas: numeración a la izquierda, enunciado
-   a la derecha. Es el patrón que ordena todas las secciones del sitio. */
 .section-intro {
   display: grid;
   grid-template-columns: minmax(140px, 0.4fr) 1.6fr;
@@ -100,7 +98,6 @@
   margin-inline: auto;
 }
 
-/* ---------- Sobre plano oscuro ---------- */
 .section-intro--invert .section-intro__title em {
   color: var(--lh-warm);
 }
