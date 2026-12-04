@@ -233,4 +233,9 @@
     align-items: start;
     margin-top: var(--lh-space-xl);
   }
+
+  .preguntas__group {
+    position: sticky;
+    top: calc(var(--lh-header-h-compact) + var(--lh-space-md));
+  }
 }
