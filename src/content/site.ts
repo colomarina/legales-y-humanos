@@ -497,4 +497,5 @@ export const footer = {
   taglineLines: ['Dos profesiones.', 'Una mirada integral.'],
   backToTop: 'Volver arriba',
   meta: ['Consultora Jurídica y de Recursos Humanos', 'La Plata · Argentina'],
+  privacy: 'Usamos Google Analytics para medir las visitas. Lo que nos escribas lo usamos solo para responderte.',
 } as const
